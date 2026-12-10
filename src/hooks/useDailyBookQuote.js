@@ -1,8 +1,14 @@
 import { useState, useEffect, useCallback } from 'react'
 import { todayStr } from '../utils/date.js'
 import { fetchBookQuoteWithFallback, fetchBookQuoteOnline, randomLocalBookQuote } from '../utils/inspirationApi.js'
+import { translateEnToFr } from '../utils/translate.js'
 
-const KEY = 'tracker-daily-book-quote-v1'
+const KEY = 'tracker-daily-book-quote-v2'
+const enrichFr = async (item) => {
+  if (!item || item.translationFr) return item
+  const fr = await translateEnToFr(item.quote).catch(() => null)
+  return fr ? { ...item, translationFr: fr } : item
+}
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) } catch { return null } }
 const write = (v) => localStorage.setItem(KEY, JSON.stringify(v))
 
@@ -18,6 +24,7 @@ export function useDailyBookQuote() {
     let item
     if (typeof navigator !== 'undefined' && !navigator.onLine) item = randomLocalBookQuote()
     else { try { item = await fetchBookQuoteOnline() } catch { item = randomLocalBookQuote() } }
+    item = await enrichFr(item)
     write({ date: todayStr(), item }); setQuote(item); setLoading(false)
     return item
   }, [])
@@ -27,7 +34,7 @@ export function useDailyBookQuote() {
     ;(async () => {
       const cached = read()
       if (cached?.date === todayStr() && cached.item) { if (alive) { setQuote(cached.item); setLoading(false) } return }
-      const item = await fetchBookQuoteWithFallback(todayStr())
+      const item = await enrichFr(await fetchBookQuoteWithFallback(todayStr()))
       if (!alive) return
       write({ date: todayStr(), item }); setQuote(item); setLoading(false)
     })()

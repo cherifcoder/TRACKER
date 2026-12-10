@@ -7,15 +7,19 @@ import { useDailyBookQuote } from './hooks/useDailyBookQuote.js'
 import HabitForm from './components/HabitForm.jsx'
 import EntryPanel from './components/EntryPanel.jsx'
 import BottomNav from './components/BottomNav.jsx'
+import PinGate, { isUnlockedSession } from './components/PinGate.jsx'
+import Logo from './components/Logo.jsx'
 import Dashboard from './views/Dashboard.jsx'
 import HabitsPage from './views/HabitsPage.jsx'
 import HistoryPage from './views/HistoryPage.jsx'
 import SuccessPage from './views/SuccessPage.jsx'
 
 const RESET_KEYS = [
-  'habit-tracker-v1', 'habit-tracker-v2', 'tracker-books-v1',
-  'tracker-favorites-v1', 'favorite_book_quotes',
-  'tracker-daily-inspiration-v1', 'tracker-daily-book-quote-v1',
+  'habit-tracker-v1', 'habit-tracker-v2', 'habit-tracker-v3',
+  'tracker-books-v1', 'tracker-books-v2',
+  'tracker-favorites-v1', 'tracker-favorites-v2', 'favorite_book_quotes',
+  'tracker-daily-inspiration-v1', 'tracker-daily-inspiration-v2',
+  'tracker-daily-book-quote-v1', 'tracker-daily-book-quote-v2',
 ]
 
 export default function App() {
@@ -28,6 +32,7 @@ export default function App() {
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState(null)
   const [historyHabit, setHistoryHabit] = useState(null)
+  const [unlocked, setUnlocked] = useState(isUnlockedSession)
 
   const openNew = () => { setEditing(null); setShowForm(true) }
   const resetAll = () => {
@@ -51,10 +56,12 @@ export default function App() {
     onEdit: (h) => { setEditing(h); setShowForm(true) }, onDelete: habitsApi.deleteHabit, onOpenHistory: setHistoryHabit,
   }
 
+  if (!unlocked) return <PinGate onUnlock={() => setUnlocked(true)} />
+
   return (
     <div className="min-h-screen text-slate-900">
       <header className="mx-auto flex max-w-6xl items-center gap-3 px-4 pt-5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-600 text-xl font-extrabold text-white shadow-md shadow-emerald-600/25">T</div>
+        <Logo size={44} />
         <div className="mr-auto leading-tight">
           <p className="font-extrabold tracking-tight">TRACKER</p>
           <p className="text-[11px] text-slate-400">Habit & Goal Tracker</p>

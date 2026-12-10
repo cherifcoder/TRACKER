@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportHeight="108"
+    android:viewportWidth="108">
+    <!-- Anneau externe blanc -->
+    <path android:fillColor="#00000000" android:pathData="M54,20a34,34 0 1,0 0.01,0"
+        android:strokeColor="#FFFFFF" android:strokeWidth="8" />
+    <!-- Anneau interne -->
+    <path android:fillColor="#00000000" android:pathData="M54,37a17,17 0 1,0 0.01,0"
+        android:strokeColor="#B3FFFFFF" android:strokeWidth="5" />
+    <!-- Centre ambre -->
+    <path android:fillColor="#FBBF24" android:pathData="M54,45.5a8.5,8.5 0 1,0 0.01,0" />
+    <!-- Coche -->
+    <path android:fillColor="#00000000" android:pathData="M39,55 L50,66 L71,40"
+        android:strokeColor="#064E3B" android:strokeWidth="8"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

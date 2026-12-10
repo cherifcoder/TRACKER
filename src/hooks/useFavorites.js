@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { todayStr } from '../utils/date.js'
 
-export const FAVORITES_KEY = 'tracker-favorites-v1'
+export const FAVORITES_KEY = 'tracker-favorites-v2'
 export const BOOK_FAVORITES_KEY = 'favorite_book_quotes' // clé historique (citations de livres)
 
 const hash = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36) }

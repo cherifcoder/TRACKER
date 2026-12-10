@@ -1,20 +1,9 @@
 import { useState, useEffect, useCallback } from 'react'
 import { uid } from '../utils/storage.js'
-import { todayStr, addDays } from '../utils/date.js'
+import { todayStr } from '../utils/date.js'
 
-const KEY = 'tracker-books-v1'
-function seed() {
-  return [
-    { id: 'book-atomic', title: 'Atomic Habits', author: 'James Clear', totalPages: 320, deadline: addDays(todayStr(), 14), note: '', sessions: [
-      { id: uid(), date: addDays(todayStr(), -2), pages: 20, durationMin: 30, currentPage: 20 },
-      { id: uid(), date: addDays(todayStr(), -1), pages: 15, durationMin: 25, currentPage: 35 },
-    ] },
-    { id: 'book-alchimiste', title: "L'Alchimiste", author: 'Paulo Coelho', totalPages: 208, deadline: null, note: 'Sans date limite : lecture libre', sessions: [
-      { id: uid(), date: addDays(todayStr(), -3), pages: 12, durationMin: 20, currentPage: 12 },
-    ] },
-  ]
-}
-const load = () => { try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r) } catch {} return seed() }
+const KEY = 'tracker-books-v2' // v2 : bibliothèque vide à l'installation
+const load = () => { try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r) } catch {} return [] }
 
 export function useBooks() {
   const [books, setBooks] = useState(load)

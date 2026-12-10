@@ -33,8 +33,8 @@ export default function FavoritesPanel({ favorites, removeFavorite }) {
               <button onClick={() => removeFavorite(f.key)} className="ml-auto rounded-full bg-rose-50 px-2.5 py-1 font-semibold text-rose-600 hover:bg-rose-100">Retirer</button>
             </div>
             {f.type === 'quran' && <><p dir="rtl" lang="ar" className="mt-2 text-right font-serif text-lg">{f.arabic}</p><p className="mt-1 text-sm text-slate-600">« {f.translation} »</p><p className="mt-1 text-xs font-semibold text-emerald-700">{f.reference}</p></>}
-            {f.type === 'hadith' && <><p className="mt-2 text-sm leading-relaxed text-slate-700">« {f.text} »</p><p className="mt-1 text-xs font-semibold text-emerald-700">{f.source}{f.narrator ? ` · ${f.narrator}` : ''}</p></>}
-            {f.type === 'book' && <><p className="mt-2 font-serif italic text-slate-800">« {f.quote} »</p><p className="mt-1 text-xs font-semibold text-indigo-600">{f.book}{f.author ? ` · ${f.author}` : ''}</p></>}
+            {f.type === 'hadith' && <>{f.translationFr ? <><p className="mt-2 text-sm leading-relaxed text-slate-800">🇫🇷 « {f.translationFr} »</p><p className="mt-1 text-xs italic text-slate-400">EN · {f.text}</p></> : <p className="mt-2 text-sm leading-relaxed text-slate-700">« {f.text} »</p>}<p className="mt-1 text-xs font-semibold text-emerald-700">{f.source}{f.narrator ? ` · ${f.narrator}` : ''}</p></>}
+            {f.type === 'book' && <><p className="mt-2 font-serif italic text-slate-800">« {f.quote} »</p>{f.translationFr && <p className="mt-1 text-sm text-slate-600">🇫🇷 « {f.translationFr} »</p>}<p className="mt-1 text-xs font-semibold text-indigo-600">{f.book}{f.author ? ` · ${f.author}` : ''}</p></>}
           </article>
         ))}
       </div>
