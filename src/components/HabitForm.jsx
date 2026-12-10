@@ -14,9 +14,10 @@ export default function HabitForm({ initial, onSubmit, onClose }) {
   const unitPlaceholder = f.mode === 'counter' ? 'ex. invocations' : f.mode === 'check_duration' ? 'ex. séances' : 'minutes'
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 pb-24 sm:p-4 sm:pb-4" onClick={onClose}>
       <form onClick={e => e.stopPropagation()} onSubmit={e => { e.preventDefault(); if (f.name.trim()) onSubmit({ ...f, target: +f.target || 0 }) }}
-        className="w-full max-w-lg rounded-t-3xl sm:rounded-3xl bg-white p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+        className="flex max-h-[calc(100dvh-8rem)] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-h-[92vh] sm:rounded-3xl">
+      <div className="overflow-y-auto px-6 pt-6">
         <div className="flex items-start justify-between">
           <div><h2 className="text-xl font-bold">{isEdit ? 'Modifier l’habitude' : 'Nouvelle habitude'}</h2>
           <p className="text-sm text-slate-500">{f.kind === 'bad' ? 'Objectif = limite à ne pas dépasser.' : 'Objectif = cible à atteindre sur la période.'}</p></div>
@@ -57,7 +58,8 @@ export default function HabitForm({ initial, onSubmit, onClose }) {
             <input value={f.unit} onChange={e => set('unit', e.target.value)} placeholder={unitPlaceholder} className="mt-1 w-full rounded-xl border px-3 py-2.5" /></label>
         </div>
 
-        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row">
+      </div>
+        <div className="flex flex-col-reverse gap-2 border-t bg-white px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 sm:flex-row">
           <button type="button" onClick={onClose} className="min-h-12 rounded-xl border px-5 py-3 font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400">Annuler</button>
           <button className="min-h-12 flex-1 rounded-xl bg-slate-900 py-3 font-semibold text-white shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">{isEdit ? 'Enregistrer' : 'Créer l’habitude'}</button>
         </div>

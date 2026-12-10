@@ -19,20 +19,31 @@ function SessionForm({ book, onAdd }) {
 }
 
 function BookForm({ initial, onSubmit, onClose }) {
-  const [f, setF] = useState({ title: initial?.title || '', author: initial?.author || '', totalPages: initial?.totalPages ?? '', deadline: initial?.deadline || '', note: initial?.note || '' })
+  const [f, setF] = useState({
+    title: initial?.title || '', author: initial?.author || '', totalPages: initial?.totalPages ?? '',
+    // Date de début : par défaut le jour d'enregistrement du livre (modifiable)
+    startDate: initial?.startDate || todayStr(), deadline: initial?.deadline || '', note: initial?.note || '',
+  })
   const set = (k, v) => setF(p => ({ ...p, [k]: v }))
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4" onClick={onClose}>
-      <form onClick={e => e.stopPropagation()} onSubmit={e => { e.preventDefault(); if (f.title.trim()) onSubmit(f) }} className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-white p-6 sm:rounded-3xl">
-        <h2 className="text-xl font-bold">{initial ? 'Modifier le livre' : 'Ajouter un livre'}</h2>
-        <label className="mt-4 block text-sm font-medium">Titre *<input required autoFocus value={f.title} onChange={e => set('title', e.target.value)} className="mt-1 w-full rounded-xl border px-3 py-2.5" /></label>
-        <label className="mt-3 block text-sm font-medium">Auteur<input value={f.author} onChange={e => set('author', e.target.value)} className="mt-1 w-full rounded-xl border px-3 py-2.5" /></label>
-        <div className="mt-3 grid grid-cols-2 gap-3">
-          <label className="text-sm font-medium">Pages totales<input type="number" min="0" value={f.totalPages} onChange={e => set('totalPages', e.target.value)} placeholder="320" className="mt-1 w-full rounded-xl border px-3 py-2.5" /></label>
-          <label className="text-sm font-medium">Date limite (optionnel)<input type="date" value={f.deadline} onChange={e => set('deadline', e.target.value)} className="mt-1 w-full rounded-xl border px-3 py-2.5" /><span className="text-xs font-normal text-slate-400">Vide = rythme libre, aucun calcul forcé.</span></label>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 pb-24 sm:items-center sm:p-4 sm:pb-4" onClick={onClose}>
+      <form onClick={e => e.stopPropagation()} onSubmit={e => { e.preventDefault(); if (f.title.trim()) onSubmit(f) }} className="flex max-h-[calc(100dvh-8rem)] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-h-[92vh] sm:rounded-3xl">
+        <div className="overflow-y-auto px-6 pt-6">
+          <h2 className="text-xl font-bold">{initial ? 'Modifier le livre' : 'Ajouter un livre'}</h2>
+          <label className="mt-4 block text-sm font-medium">Titre *<input required autoFocus value={f.title} onChange={e => set('title', e.target.value)} className="mt-1 w-full rounded-xl border px-3 py-2.5" /></label>
+          <label className="mt-3 block text-sm font-medium">Auteur<input value={f.author} onChange={e => set('author', e.target.value)} className="mt-1 w-full rounded-xl border px-3 py-2.5" /></label>
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label className="text-sm font-medium">Pages totales<input type="number" min="0" value={f.totalPages} onChange={e => set('totalPages', e.target.value)} placeholder="320" className="mt-1 w-full rounded-xl border px-3 py-2.5" /></label>
+            <label className="text-sm font-medium">Date de début<input type="date" required value={f.startDate} onChange={e => set('startDate', e.target.value)} className="mt-1 w-full rounded-xl border px-3 py-2.5" /><span className="text-xs font-normal text-slate-400">Par défaut : aujourd'hui (jour d'enregistrement).</span></label>
+          </div>
+          <label className="mt-3 block text-sm font-medium">Date limite (optionnel)<input type="date" value={f.deadline} onChange={e => set('deadline', e.target.value)} className="mt-1 w-full rounded-xl border px-3 py-2.5" /><span className="text-xs font-normal text-slate-400">Vide = rythme libre, aucun calcul forcé.</span></label>
+          <label className="mt-3 block text-sm font-medium">Notes<input value={f.note} onChange={e => set('note', e.target.value)} className="mt-1 w-full rounded-xl border px-3 py-2.5" /></label>
         </div>
-        <label className="mt-3 block text-sm font-medium">Notes<input value={f.note} onChange={e => set('note', e.target.value)} className="mt-1 w-full rounded-xl border px-3 py-2.5" /></label>
-        <div className="mt-5 flex gap-2"><button className="flex-1 rounded-xl bg-slate-900 py-3 font-semibold text-white">Enregistrer</button><button type="button" onClick={onClose} className="rounded-xl border px-5">Annuler</button></div>
+        {/* Footer épinglé : toujours visible, jamais masqué par le menu du bas */}
+        <div className="flex gap-2 border-t bg-white px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3">
+          <button type="button" onClick={onClose} className="min-h-12 rounded-xl border px-5 py-3 font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400">Annuler</button>
+          <button className="min-h-12 flex-1 rounded-xl bg-slate-900 py-3 font-semibold text-white shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">Enregistrer</button>
+        </div>
       </form>
     </div>
   )
@@ -65,7 +76,7 @@ export default function BookTracker({ books, addBook, updateBook, deleteBook, ad
           return (
             <article key={book.id} className="rounded-[1.75rem] bg-white p-5 shadow-sm ring-1 ring-slate-900/5">
               <div className="flex items-start justify-between gap-2">
-                <div><h3 className="font-bold leading-tight">{book.title}</h3>{book.author && <p className="text-sm text-slate-500">{book.author}</p>}{book.note && <p className="text-xs text-slate-400">{book.note}</p>}</div>
+                <div><h3 className="font-bold leading-tight">{book.title}</h3>{book.author && <p className="text-sm text-slate-500">{book.author}</p>}<p className="text-xs text-slate-400">📅 Commencé le {formatDateFr(book.startDate || todayStr())}{book.note ? ` · ${book.note}` : ''}</p></div>
                 <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${st.cls}`}>{st.label}</span>
               </div>
               <div className="mt-3 flex justify-between text-sm"><span className="font-semibold">{p.pagesRead} / {p.totalPages} pages</span><span className="text-slate-500">{p.pct}%</span></div>
