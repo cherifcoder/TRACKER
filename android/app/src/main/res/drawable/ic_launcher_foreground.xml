@@ -5,15 +5,17 @@
     android:viewportHeight="108"
     android:viewportWidth="108">
     <!-- Anneau externe blanc -->
-    <path android:fillColor="#00000000" android:pathData="M54,20a34,34 0 1,0 0.01,0"
+    <path android:fillColor="#00000000" android:pathData="M54,23a31,31 0 1,0 0.01,0"
         android:strokeColor="#FFFFFF" android:strokeWidth="8" />
-    <!-- Anneau interne -->
-    <path android:fillColor="#00000000" android:pathData="M54,37a17,17 0 1,0 0.01,0"
-        android:strokeColor="#B3FFFFFF" android:strokeWidth="5" />
-    <!-- Centre ambre -->
-    <path android:fillColor="#FBBF24" android:pathData="M54,45.5a8.5,8.5 0 1,0 0.01,0" />
-    <!-- Coche -->
-    <path android:fillColor="#00000000" android:pathData="M39,55 L50,66 L71,40"
-        android:strokeColor="#064E3B" android:strokeWidth="8"
+    <!-- Anneau interne blanc -->
+    <path android:fillColor="#00000000" android:pathData="M54,34a20,20 0 1,0 0.01,0"
+        android:strokeColor="#FFFFFF" android:strokeWidth="5" />
+    <!-- Disque central vert foncé -->
+    <path android:fillColor="#064E3B" android:pathData="M54,41.5a12.5,12.5 0 1,0 0.01,0" />
+    <!-- Accent doré à gauche -->
+    <path android:fillColor="#FACC15" android:pathData="M39.5,49.4a4.6,4.6 0 1,0 0.01,0" />
+    <!-- Coche blanche -->
+    <path android:fillColor="#00000000" android:pathData="M47.6,54.4 L52.4,59.2 L61.4,48.6"
+        android:strokeColor="#FFFFFF" android:strokeWidth="3.6"
         android:strokeLineCap="round" android:strokeLineJoin="round" />
 </vector>

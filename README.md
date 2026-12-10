@@ -15,6 +15,27 @@ Les données sont sauvegardées automatiquement dans `localStorage` (export / im
 - **🔐 Code personnel** : créé à la première connexion (saisie + confirmation, stocké haché SHA-256), à saisir à chaque lancement sur un **clavier aux positions mélangées à chaque touche**.
 - **🇫🇷 Traduction automatique EN→FR** des hadiths/citations en anglais (MyMemory), affichée sous l'original.
 
+## 🎯 Logo officiel TRACKER
+
+Squircle émeraude (`#12946E → #108A68`), deux anneaux blancs concentriques, disque central vert foncé (`#064E3B`) avec coche blanche, accent doré (`#FACC15`) à gauche. Lisible de 16 px à l'icône d'accueil.
+
+| Fichier | Usage |
+|---|---|
+| `src/components/AppLogo.jsx` | `<AppLogo />` — props `size`, `variant="light\|dark\|iconOnly"`, `className` |
+| `public/favicon.svg` | **Source officielle** du logo (vectoriel) |
+| `public/favicon-32.png` · `apple-touch-icon.png` (180) | Favicons navigateur / iOS |
+| `public/icon-192.png` · `icon-512.png` · `icon-maskable-512.png` | PWA (`manifest.webmanifest`) |
+| `android/…/drawable/ic_launcher_*.xml` · `mipmap-anydpi-v26/` | Icône adaptative Android (même dessin en vectoriel) |
+
+```jsx
+import AppLogo from './components/AppLogo.jsx'
+<AppLogo variant="light" size={76} />   // page de connexion (fond émeraude) : icône + TRACKER + sous-titre
+<AppLogo variant="dark" size={42} />    // en-tête des écrans internes (fond clair)
+<AppLogo variant="iconOnly" size={40} />// avatar / endroit compact : icône seule
+```
+
+Régénérer les PNG depuis `favicon.svg` : `npm install -D sharp && node scripts/generate-icons.mjs`
+
 ## 📱 APK Android (téléchargeable depuis GitHub)
 
 👉 **Télécharger l'APK : https://github.com/cherifcoder/TRACKER/releases/latest** → pièce jointe `TRACKER.apk`
