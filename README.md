@@ -13,6 +13,21 @@ Les données sont sauvegardées automatiquement dans `localStorage` (export / im
 - **CRUD complet**, journal daté par habitude, bilan de fin de période (jour / semaine / mois).
 - **Données de démo préremplies**, réinitialisation, export/import JSON.
 
+## 📱 APK Android (téléchargeable depuis GitHub)
+
+👉 **Télécharger l'APK : https://github.com/cherifcoder/TRACKER/releases/latest** → pièce jointe `TRACKER.apk`
+(package `com.cherifcoder.tracker`, Android 8.0+, ~4,4 Mo, signature debug — installation directe autorisée requise sur le téléphone : *Paramètres → Sécurité → Sources inconnues*).
+
+Rebuild manuel :
+
+```bash
+npm install && npm run build && npx cap sync android
+cd android && ./gradlew assembleDebug   # JAVA_HOME = JDK 21 requis (Capacitor 9)
+# APK : android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Rebuild automatique : le workflow `.github/workflows/build-apk.yml` (GitHub Actions) rebuilde l'APK à chaque tag `v*…` et l'attache à la Release.
+
 ## Démarrer
 
 ```bash
