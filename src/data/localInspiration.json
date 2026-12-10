@@ -1,0 +1,18 @@
+{
+  "quran": [
+    { "arabic": "إِنَّ مَعَ الْعُسْرِ يُسْرًا", "translation": "Certes, avec la difficulté vient la facilité.", "reference": "Sourate 94 (Ash-Sharh), verset 6" },
+    { "arabic": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", "translation": "Allah n'impose à aucune âme une charge supérieure à sa capacité.", "reference": "Sourate 2 (Al-Baqarah), verset 286" },
+    { "arabic": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ", "translation": "N'est-ce pas par le rappel d'Allah que les cœurs se tranquillissent ?", "reference": "Sourate 13 (Ar-Ra'd), verset 28" },
+    { "arabic": "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", "translation": "Et quiconque place sa confiance en Allah, Il lui suffira.", "reference": "Sourate 65 (At-Talaq), verset 3" },
+    { "arabic": "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ", "translation": "Souvenez-vous de Moi, Je me souviendrai de vous. Remerciez-Moi et ne soyez pas ingrats envers Moi.", "reference": "Sourate 2 (Al-Baqarah), verset 152" },
+    { "arabic": "وَقُل رَّبِّ زِدْنِي عِلْمًا", "translation": "Et dis : « Seigneur, accrois mes connaissances ! »", "reference": "Sourate 20 (Ta-Ha), verset 114" }
+  ],
+  "hadith": [
+    { "text": "Les actions ne valent que par leurs intentions, et chacun n'aura que ce qu'il a eu pour intention.", "narrator": "Umar ibn al-Khattab", "source": "Sahih al-Bukhari 1" },
+    { "text": "Aucun de vous ne croit vraiment tant qu'il n'aime pas pour son frère ce qu'il aime pour lui-même.", "narrator": "Anas ibn Malik", "source": "Sahih al-Bukhari 13 · Muslim 45" },
+    { "text": "Le meilleur parmi vous est celui qui apprend le Coran et l'enseigne.", "narrator": "Uthman ibn Affan", "source": "Sahih al-Bukhari 5027" },
+    { "text": "La purification est la moitié de la foi, et « Al-Hamdu Lillah » remplit la balance.", "narrator": "Abou Malik al-Ash'ari", "source": "Sahih Muslim 223" },
+    { "text": "Le sourire que tu adresses à ton frère est une aumône.", "narrator": "Abou Dharr", "source": "Sunan al-Tirmidhi 1956" },
+    { "text": "Que celui qui croit en Allah et au Jour dernier dise du bien ou se taise.", "narrator": "Abou Hourayra", "source": "Sahih al-Bukhari 6018 · Muslim 47" }
+  ]
+}

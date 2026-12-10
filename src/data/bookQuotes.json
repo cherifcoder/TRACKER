@@ -1,0 +1,14 @@
+[
+  { "id": "bq-atomic-habits", "quote": "You do not rise to the level of your goals. You fall to the level of your systems.", "book": "Atomic Habits", "author": "James Clear" },
+  { "id": "bq-alchimiste", "quote": "Quand on veut une chose, tout l'Univers conspire à nous permettre de réaliser ce rêve.", "book": "L'Alchimiste", "author": "Paulo Coelho" },
+  { "id": "bq-petit-prince", "quote": "On ne voit bien qu'avec le cœur. L'essentiel est invisible pour les yeux.", "book": "Le Petit Prince", "author": "Antoine de Saint-Exupéry" },
+  { "id": "bq-meditations", "quote": "La vie de l'homme est ce que ses pensées en font.", "book": "Méditations", "author": "Marc Aurèle" },
+  { "id": "bq-art-guerre", "quote": "Toute guerre est basée sur la tromperie.", "book": "L'Art de la guerre", "author": "Sun Tzu" },
+  { "id": "bq-sapiens", "quote": "We did not domesticate wheat. It domesticated us.", "book": "Sapiens", "author": "Yuval Noah Harari" },
+  { "id": "bq-rich-dad", "quote": "It's not how much money you make, but how much money you keep, how hard it works for you, and how many generations you keep it for.", "book": "Rich Dad Poor Dad", "author": "Robert T. Kiyosaki" },
+  { "id": "bq-power-habit", "quote": "The Golden Rule of Habit Change: You can't extinguish a bad habit, you can only change it.", "book": "The Power of Habit", "author": "Charles Duhigg" },
+  { "id": "bq-1984", "quote": "Big Brother is watching you.", "book": "1984", "author": "George Orwell" },
+  { "id": "bq-sept-habitudes", "quote": "Commencez avec la fin en tête.", "book": "Les Sept Habitudes des gens efficaces", "author": "Stephen R. Covey" },
+  { "id": "bq-tao", "quote": "Un voyage de mille lieues commence par un premier pas.", "book": "Tao Te King", "author": "Lao Tseu" },
+  { "id": "bq-frankl", "quote": "Quand nous ne sommes plus en mesure de changer une situation, nous sommes mis au défi de nous changer nous-mêmes.", "book": "Man's Search for Meaning", "author": "Viktor E. Frankl" }
+]

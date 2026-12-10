@@ -1,4 +1,4 @@
-export const STORAGE_KEY = 'habit-tracker-v1'
+export const STORAGE_KEY = 'habit-tracker-v2' // v2 : données réinitialisées pour la refonte UI
 export function loadState() {
   try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return JSON.parse(raw) } catch {}
   return null

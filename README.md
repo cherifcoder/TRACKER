@@ -36,28 +36,46 @@ npm run dev      # http://localhost:5173
 npm run build    # build de production (dossier dist/)
 ```
 
+## Interface (refonte)
+
+Navigation basse type app mobile : **⌂ Accueil · ◎ Habitudes · ☰ Historique · ★ Succès**
+
+- **Accueil** : uniquement les *bonnes habitudes* — objectifs chiffrés en cours mis en avant (anneaux de progression), succès de la période, autres bonnes habitudes, ✨ Inspiration du jour. Les mauvaises habitudes n'y figurent pas.
+- **Habitudes** : toutes les habitudes (bonnes + mauvaises) + filtres + export/import + **📖 Suivi de lecture**.
+- **Historique** : bilan de période + journal groupé par jour + séances de lecture.
+- **Succès** : objectifs atteints, séries 🔥, statistiques (pages lues, jours actifs…), **💾 Favoris (hors ligne)**.
+
+### Inspiration quotidienne (1×/jour, favoris offline)
+
+- **Coran** : `api.alquran.cloud/v1/ayah/random/editions/quran-uthmani,fr.hamidullah` (arabe + traduction FR + référence).
+- **Hadith** : `ummahapi.com/api/hadith/random`, repli `fawazahmed0/hadith-api` (jsDelivr), puis liste locale.
+- **Citation de livre** : `recite.onrender.com/random/quote-from-db` (timeout `AbortController`, forme défensive : sans titre de livre → repli `src/data/bookQuotes.json`).
+- Date du jour (`YYYY-MM-DD`) vérifiée dans `localStorage` : contenu stable toute la journée, rafraîchissement manuel ⟳ en ligne. Badge source (● En ligne / ◐ Cache / 💾 Local).
+- **Favoris** : bouton ♡ sur chaque élément → `localStorage` (`tracker-favorites-v1` + miroir `favorite_book_quotes` pour les livres), consultables et recherchables hors ligne dans l'onglet Succès.
+
+### Suivi de lecture
+
+Livre (titre, auteur, pages totales, **date limite facultative**) + séances (pages, page atteinte, durée). Avec délai : rythme automatique `pages restantes / jours restants` (arrondi supérieur). Sans délai : suivi libre valide, aucun calcul imposé.
+
 ## Arborescence
 
 ```
 2026_12_10__habitB/
-├── index.html
-├── package.json          # react, vite, tailwindcss
+├── index.html / capacitor.config.json
+├── package.json          # react, vite, tailwindcss, capacitor
 ├── vite.config.js / tailwind.config.js / postcss.config.js
-├── .gitignore
+├── .github/workflows/build-apk.yml
+├── android/              # projet Capacitor (APK)
 └── src/
-    ├── main.jsx / index.css / App.jsx        # tableau de bord, filtres, stats du jour
-    ├── components/
-    │   ├── HabitCard.jsx      # carte + progression + ajoute rapide (+50/+100, durée, case à cocher)
-    │   ├── HabitForm.jsx      # modal création / modification
-    │   ├── EntryPanel.jsx     # journal : saisie datée + détail des contributions
-    │   └── PeriodSummary.jsx  # bilan jour / semaine / mois
-    ├── hooks/
-    │   └── useHabits.js       # état + CRUD + persistance localStorage
-    └── utils/
-        ├── date.js            # périodes (lun→dim, mois), formatage durées
-        ├── stats.js           # cumuls, progression, streaks
-        ├── storage.js         # localStorage, uid
-        └── seed.js            # données de démo (invocations, istighfar, sport…)
+    ├── main.jsx / index.css / App.jsx        # navigation basse + pages
+    ├── views/            # Dashboard, HabitsPage, HistoryPage, SuccessPage
+    ├── components/       # HabitCard, HabitForm, EntryPanel, PeriodSummary,
+    │                     # BottomNav, ProgressRing, InspirationSection,
+    │                     # FavoritesPanel, BookTracker
+    ├── data/             # bookQuotes.json, localInspiration.json (replis offline)
+    ├── hooks/            # useHabits, useBooks, useFavorites,
+    │                     # useDailyInspiration, useDailyBookQuote
+    └── utils/            # date, stats, storage, seed, reading, inspirationApi
 ```
 
 ## Modèle de données
