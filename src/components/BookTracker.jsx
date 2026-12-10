@@ -43,12 +43,21 @@ export default function BookTracker({ books, addBook, updateBook, deleteBook, ad
   const [editing, setEditing] = useState(null)
   return (
     <section className="mt-10">
-      <div className="flex items-center gap-2">
-        <h2 className="text-lg font-extrabold">📖 Suivi de lecture</h2>
-        <span className="text-xs text-slate-400">Pages/jour calculées si une date limite est fixée</span>
-        <button onClick={() => { setEditing(null); setShowForm(true) }} className="ml-auto rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white">+ Livre</button>
+      <div className="flex items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <h2 className="text-lg font-extrabold">📖 Suivi de lecture</h2>
+          <p className="truncate text-xs text-slate-400">Pages/jour calculées si une date limite est fixée</p>
+        </div>
+        <button onClick={() => { setEditing(null); setShowForm(true) }} className="shrink-0 whitespace-nowrap rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white shadow hover:bg-emerald-500">+ Livre</button>
       </div>
-      {books.length === 0 && <p className="mt-3 rounded-3xl bg-white p-6 text-center text-sm text-slate-400">Aucun livre. Ajoutez-en un pour suivre vos pages lues.</p>}
+      {books.length === 0 && (
+        <div className="mt-3 flex flex-col items-center rounded-[1.75rem] bg-white px-6 py-7 text-center shadow-sm ring-1 ring-slate-900/5">
+          <span className="text-3xl">📖</span>
+          <p className="mt-2 font-semibold">Aucun livre en cours</p>
+          <p className="mt-1 max-w-xs text-sm text-slate-400">Ajoutez un livre, suivez vos pages lues — avec ou sans date limite.</p>
+          <button onClick={() => { setEditing(null); setShowForm(true) }} className="mt-3 whitespace-nowrap rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500">+ Ajouter un livre</button>
+        </div>
+      )}
       <div className="mt-3 grid gap-4 lg:grid-cols-2">
         {books.map(book => {
           const p = computeBookProgress(book)

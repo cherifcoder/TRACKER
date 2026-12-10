@@ -8,7 +8,8 @@ import HabitForm from './components/HabitForm.jsx'
 import EntryPanel from './components/EntryPanel.jsx'
 import BottomNav from './components/BottomNav.jsx'
 import PinGate, { isUnlockedSession } from './components/PinGate.jsx'
-import Logo from './components/Logo.jsx'
+import AppLogo from './components/AppLogo.jsx'
+import { clearPin, PIN_HASH_STORAGE_KEY } from './utils/pin.js'
 import Dashboard from './views/Dashboard.jsx'
 import HabitsPage from './views/HabitsPage.jsx'
 import HistoryPage from './views/HistoryPage.jsx'
@@ -21,6 +22,7 @@ const RESET_KEYS = [
   'tracker-daily-inspiration-v1', 'tracker-daily-inspiration-v2',
   'tracker-daily-book-quote-v1', 'tracker-daily-book-quote-v2',
 ]
+const doResetData = () => { RESET_KEYS.forEach(k => localStorage.removeItem(k)); try { sessionStorage.clear() } catch {} location.reload() }
 
 export default function App() {
   const habitsApi = useHabits()
@@ -36,10 +38,10 @@ export default function App() {
 
   const openNew = () => { setEditing(null); setShowForm(true) }
   const resetAll = () => {
-    if (!confirm('Réinitialiser TOUTES les données (habitudes, livres, favoris, inspiration) et repartir sur les données de démonstration ?')) return
-    RESET_KEYS.forEach(k => localStorage.removeItem(k))
-    location.reload()
+    if (!confirm('Réinitialiser TOUTES les données (habitudes, livres, favoris, inspiration) et repartir à zéro ? Votre code PIN est conservé.')) return
+    doResetData()
   }
+  const resetForgottenPin = () => { clearPin(); localStorage.removeItem(PIN_HASH_STORAGE_KEY); doResetData() }
 
   const inspirationProps = {
     quran: inspiration.quran,
@@ -56,20 +58,15 @@ export default function App() {
     onEdit: (h) => { setEditing(h); setShowForm(true) }, onDelete: habitsApi.deleteHabit, onOpenHistory: setHistoryHabit,
   }
 
-  if (!unlocked) return <PinGate onUnlock={() => setUnlocked(true)} />
+  if (!unlocked) return <PinGate onUnlock={() => setUnlocked(true)} onResetAll={resetForgottenPin} />
 
   return (
     <div className="min-h-screen text-slate-900">
       <header className="mx-auto flex max-w-6xl items-center gap-3 px-4 pt-5">
-        <Logo size={44} />
-        <div className="mr-auto leading-tight">
-          <p className="font-extrabold tracking-tight">TRACKER</p>
-          <p className="text-[11px] text-slate-400">Habit & Goal Tracker</p>
-        </div>
-        <button onClick={resetAll} title="Réinitialiser les données" className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-rose-600 ring-1 ring-rose-200">↺ Réinitialiser</button>
+        <AppLogo variant="dark" size={42} className="mr-auto" />
       </header>
 
-      <main key={page} className="page-enter mx-auto max-w-6xl px-4 pb-32 pt-5">
+      <main key={page} className="page-enter mx-auto max-w-6xl px-4 pb-36 pt-5">
         {page === 'home' && <Dashboard habits={habitsApi.habits} entries={habitsApi.entries} onNewHabit={openNew} inspiration={inspirationProps} {...habitActions} />}
         {page === 'habits' && <HabitsPage habits={habitsApi.habits} entries={habitsApi.entries} books={booksApi.books}
           booksApi={{ addBook: booksApi.addBook, updateBook: booksApi.updateBook, deleteBook: booksApi.deleteBook, addSession: booksApi.addSession, deleteSession: booksApi.deleteSession }}

@@ -9,5 +9,7 @@ body {
 }
 ::selection { background: #a7f3d0; }
 input[type="date"] { color-scheme: light; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .page-enter { animation: fadeUp .25s ease both; }

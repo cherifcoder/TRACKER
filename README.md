@@ -12,7 +12,7 @@ Les données sont sauvegardées automatiquement dans `localStorage` (export / im
 - **Séries (streaks)** pour ancrer les nouvelles habitudes, filtres (Toutes / Bonnes / Mauvaises / Objectifs chiffrés), recherche.
 - **CRUD complet**, journal daté par habitude, bilan de fin de période (jour / semaine / mois).
 - **Données à zéro à l'installation** (aucune habitude préremplie), réinitialisation complète en un clic, export/import JSON.
-- **🔐 Écran de verrouillage** : code aléatoire à 4 chiffres affiché à chaque lancement, à saisir pour entrer (bouton « nouveau code »).
+- **🔐 Code personnel** : créé à la première connexion (saisie + confirmation, stocké haché SHA-256), à saisir à chaque lancement sur un **clavier aux positions mélangées à chaque touche**.
 - **🇫🇷 Traduction automatique EN→FR** des hadiths/citations en anglais (MyMemory), affichée sous l'original.
 
 ## 📱 APK Android (téléchargeable depuis GitHub)

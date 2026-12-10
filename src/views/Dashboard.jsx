@@ -10,6 +10,7 @@ export default function Dashboard({ habits, entries, onQuickAdd, onToggleDay, on
   const others = good.filter(h => h.mode !== 'counter')
   const reached = good.filter(h => computeProgress(h, entries).status === 'reached')
   const bestStreak = good.reduce((m, h) => Math.max(m, computeStreak(h, entries)), 0)
+  const closest = good.map(h => ({ h, p: computeProgress(h, entries) })).filter(x => x.p.status !== 'reached' && x.p.target > 0).sort((a, b) => b.p.pct - a.p.pct)[0] || null
   const today = todayStr()
   const dateLabel = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
 
@@ -25,6 +26,40 @@ export default function Dashboard({ habits, entries, onQuickAdd, onToggleDay, on
           <span className="rounded-full bg-white/10 px-3.5 py-1.5 font-semibold">🔥 Meilleure série : {bestStreak}j</span>
           <button onClick={onNewHabit} className="ml-auto rounded-full bg-amber-400 px-4 py-1.5 font-bold text-emerald-950 hover:bg-amber-300">+ Nouvelle habitude</button>
         </div>
+      </section>
+
+      {/* 🏆 Réussites — toujours visibles sur l'accueil pour motiver */}
+      <section className="rounded-[2rem] bg-gradient-to-br from-amber-200 via-amber-100 to-amber-50 p-5 shadow-sm ring-1 ring-amber-300/70 sm:p-6" aria-label="Vos réussites">
+        <div className="flex items-center gap-2">
+          <span className="text-2xl">🏆</span>
+          <h2 className="text-lg font-extrabold text-amber-900">Vos réussites</h2>
+          <span className="ml-auto rounded-full bg-amber-900/10 px-3 py-1 text-xs font-bold text-amber-900">{reached.length} surpassé(s) 🎉</span>
+        </div>
+        {reached.length > 0 ? (
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {reached.map(h => {
+              const p = computeProgress(h, entries); const streak = computeStreak(h, entries)
+              return (
+                <div key={h.id} className="flex items-center gap-3 rounded-2xl bg-white/85 px-4 py-3 shadow-sm backdrop-blur">
+                  <span className="text-2xl">🎉</span>
+                  <div className="min-w-0">
+                    <p className="truncate font-bold text-slate-900">{h.name}</p>
+                    <p className="text-xs text-slate-500">{formatTotal(h, p)}{p.over > 0 ? ` · +${p.over.toLocaleString('fr-FR')} de dépassement` : ''}{streak >= 2 ? ` · 🔥 série ${streak}j` : ''}</p>
+                  </div>
+                  <span className="ml-auto shrink-0 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-700">ATTEINT ✓</span>
+                </div>
+              )
+            })}
+          </div>
+        ) : (
+          <div className="mt-3 flex flex-col items-center rounded-2xl bg-white/70 px-4 py-5 text-center">
+            <p className="font-semibold text-amber-900">Votre première réussite apparaîtra ici ✨</p>
+            {closest && closest.p.pct > 0
+              ? <p className="mt-1 text-sm text-slate-600">Le plus proche du but : <b>{closest.h.name}</b> à {closest.p.pct}% — encore {closest.h.mode === 'duration' ? 'un effort' : `${closest.p.remaining.toLocaleString('fr-FR')} ${closest.h.unit || ''}`} pour décrocher le trophée 🏆</p>
+              : <p className="mt-1 max-w-sm text-sm text-slate-500">Atteignez un premier objectif (invocations, sport, lecture…) et voyez-le briller ici, à chaque ouverture de l'app.</p>}
+            <div className="mt-3 h-2.5 w-full max-w-sm overflow-hidden rounded-full bg-amber-900/10"><div className="h-full rounded-full bg-gradient-to-r from-amber-500 to-emerald-500" style={{ width: `${closest?.p.pct || 0}%` }} /></div>
+          </div>
+        )}
       </section>
 
       {/* Objectifs chiffrés en cours — mis en avant */}
@@ -65,16 +100,6 @@ export default function Dashboard({ habits, entries, onQuickAdd, onToggleDay, on
           })}
         </div>
       </section>
-
-      {/* Succès de la période */}
-      {reached.length > 0 && (
-        <section className="rounded-[1.75rem] bg-gradient-to-r from-amber-100 via-amber-50 to-white p-5 ring-1 ring-amber-200/60">
-          <h2 className="font-extrabold">🏆 Succès de la période</h2>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {reached.map(h => <span key={h.id} className="rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold shadow-sm">🎉 {h.name} — {formatTotal(h, computeProgress(h, entries))}</span>)}
-          </div>
-        </section>
-      )}
 
       {/* Autres bonnes habitudes */}
       {others.length > 0 && (
